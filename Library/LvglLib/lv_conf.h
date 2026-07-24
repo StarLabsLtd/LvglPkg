@@ -691,7 +691,19 @@
  *  #define LV_FONT_CUSTOM_DECLARE   LV_FONT_DECLARE(my_font_1) LV_FONT_DECLARE(my_font_2)
  *  @endcode
  */
-#define LV_FONT_CUSTOM_DECLARE
+#define LV_FONT_MANROPE_16 1
+#define LV_FONT_MANROPE_20 1
+#define LV_FONT_MANROPE_24 1
+#define LV_FONT_MANROPE_30 1
+#define LV_FONT_MANROPE_32 1
+#define LV_FONT_MANROPE_40 1
+#define LV_FONT_CUSTOM_DECLARE \
+    LV_FONT_DECLARE(lv_font_manrope_16) \
+    LV_FONT_DECLARE(lv_font_manrope_20) \
+    LV_FONT_DECLARE(lv_font_manrope_24) \
+    LV_FONT_DECLARE(lv_font_manrope_30) \
+    LV_FONT_DECLARE(lv_font_manrope_32) \
+    LV_FONT_DECLARE(lv_font_manrope_40)
 
 /** Always set a default font */
 #define LV_FONT_DEFAULT &lv_font_montserrat_14

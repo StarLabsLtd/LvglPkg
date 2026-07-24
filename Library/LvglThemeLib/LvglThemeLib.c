@@ -11,6 +11,13 @@
 #include <Library/LvglThemeLib.h>
 #include <Guid/LvglUiConfig.h>
 
+extern const lv_font_t  lv_font_manrope_16;
+extern const lv_font_t  lv_font_manrope_20;
+extern const lv_font_t  lv_font_manrope_24;
+extern const lv_font_t  lv_font_manrope_30;
+extern const lv_font_t  lv_font_manrope_32;
+extern const lv_font_t  lv_font_manrope_40;
+
 STATIC UINT8  mScaleNum = 1;
 STATIC UINT8  mScaleDen = 1;
 
@@ -52,16 +59,16 @@ LvglThemeFontTitle (
   )
 {
   if ((mScaleNum == 2) && (mScaleDen == 1)) {
-#if LV_FONT_MONTSERRAT_40
-    return &lv_font_montserrat_40;
+#if LV_FONT_MANROPE_40
+    return &lv_font_manrope_40;
 #endif
   } else if ((mScaleNum == 3) && (mScaleDen == 2)) {
-#if LV_FONT_MONTSERRAT_30
-    return &lv_font_montserrat_30;
+#if LV_FONT_MANROPE_30
+    return &lv_font_manrope_30;
 #endif
   }
 
-  return &lv_font_montserrat_20;
+  return &lv_font_manrope_20;
 }
 
 const lv_font_t *
@@ -71,14 +78,14 @@ LvglThemeFontBody (
   )
 {
   if ((mScaleNum == 2) && (mScaleDen == 1)) {
-#if LV_FONT_MONTSERRAT_32
-    return &lv_font_montserrat_32;
+#if LV_FONT_MANROPE_32
+    return &lv_font_manrope_32;
 #endif
   } else if ((mScaleNum == 3) && (mScaleDen == 2)) {
-    return &lv_font_montserrat_24;
+    return &lv_font_manrope_24;
   }
 
-  return &lv_font_montserrat_16;
+  return &lv_font_manrope_16;
 }
 
 const lv_font_t *

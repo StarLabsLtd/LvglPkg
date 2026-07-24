@@ -17,21 +17,22 @@
 //
 // Background colors (24-bit RGB; passed to lv_color_hex())
 //
-// NovaCore palette: near-black canvas, blue-tinted panels, accent blue.
+// Star Labs light palette: clean white surfaces, cool separators, and a
+// single blue accent. Opacity on panels supplies the restrained glass effect.
 //
-#define THEME_COLOR_BG_SCREEN     0x0F141A
-#define THEME_COLOR_BG_PANEL      0x182328
-#define THEME_COLOR_BG_PANEL_ELEV 0x23304A
-#define THEME_COLOR_BG_DIALOG     0x1B2A3A
-#define THEME_COLOR_BG_SEPARATOR  0x2A3A52
+#define THEME_COLOR_BG_SCREEN     0xF5F7FA
+#define THEME_COLOR_BG_PANEL      0xFFFFFF
+#define THEME_COLOR_BG_PANEL_ELEV 0xEEF2F7
+#define THEME_COLOR_BG_DIALOG     0xFFFFFF
+#define THEME_COLOR_BG_SEPARATOR  0xD9E0EA
 
 //
 // Text colors
 //
-#define THEME_COLOR_TEXT_TITLE     0xFFFFFF
-#define THEME_COLOR_TEXT_PRIMARY   0xEAF2FF
-#define THEME_COLOR_TEXT_SECONDARY 0x9FB0C8
-#define THEME_COLOR_TEXT_DISABLED  0x6A7B92
+#define THEME_COLOR_TEXT_TITLE     0x172033
+#define THEME_COLOR_TEXT_PRIMARY   0x1B2430
+#define THEME_COLOR_TEXT_SECONDARY 0x5E6B7E
+#define THEME_COLOR_TEXT_DISABLED  0x9AA5B4
 #define THEME_COLOR_TEXT_LABEL     THEME_COLOR_TEXT_PRIMARY
 #define THEME_COLOR_TEXT_POPUP     THEME_COLOR_TEXT_PRIMARY
 
@@ -39,19 +40,19 @@
 // Row colors (default / hovered / focused).
 //
 #define THEME_COLOR_ROW_BG            THEME_COLOR_BG_PANEL
-#define THEME_COLOR_ROW_BG_HOVER      0x1E2A3C
+#define THEME_COLOR_ROW_BG_HOVER      0xE8F1FF
 #define THEME_COLOR_ROW_TEXT          THEME_COLOR_TEXT_PRIMARY
-#define THEME_COLOR_ROW_TEXT_FOCUSED  0xFFFFFF
+#define THEME_COLOR_ROW_TEXT_FOCUSED  0x0B5FCC
 #define THEME_COLOR_ROW_TEXT_DISABLED THEME_COLOR_TEXT_DISABLED
 
 //
 // Accent (focus ring + active selection).
 //
-#define THEME_COLOR_ACCENT        0x1A6FD8
-#define THEME_COLOR_ACCENT_HOVER  0x2A85F0
-#define THEME_COLOR_SUCCESS       0x2BC79F
-#define THEME_COLOR_WARNING       0xE9A23B
-#define THEME_COLOR_DANGER        0xE25555
+#define THEME_COLOR_ACCENT        0x007AFF
+#define THEME_COLOR_ACCENT_HOVER  0x2F95FF
+#define THEME_COLOR_SUCCESS       0x34C759
+#define THEME_COLOR_WARNING       0xFF9F0A
+#define THEME_COLOR_DANGER        0xFF3B30
 
 //
 // Accent (subtitle / focus highlight) -- LV_PALETTE_* enum value
@@ -59,8 +60,8 @@
 #define THEME_ACCENT_PALETTE      LV_PALETTE_BLUE
 
 //
-// Fonts -- must be enabled in lv_conf.h. Sizes scale with UiScale via
-// LvglThemeFont*() (base: title 20, body/popup 16).
+// Fonts -- Manrope is the Star Labs web font. The generated LVGL fonts cover
+// printable ASCII and fall back to Montserrat for LVGL symbols.
 //
 #define THEME_FONT_TITLE          LvglThemeFontTitle()
 #define THEME_FONT_BODY           LvglThemeFontBody()
@@ -88,15 +89,15 @@
 // Aptio-style chrome (header / subtitle / footer / wallpaper).
 // Used by LvglDisplayEngineDxe/LvglAptioChrome.c.
 //
-#define THEME_COLOR_HEADER_BG_TOP     0x0B1218
-#define THEME_COLOR_HEADER_BG_BOTTOM  0x16263F
-#define THEME_COLOR_HEADER_TEXT       0xFFFFFF
-#define THEME_COLOR_HEADER_DIM        0x9FB0C8
-#define THEME_COLOR_SUBTITLE_BG       0x182328
-#define THEME_COLOR_SUBTITLE_TEXT     0xEAF2FF
-#define THEME_COLOR_FOOTER_BG         0x0B1218
-#define THEME_COLOR_FOOTER_TEXT       0xEAF2FF
-#define THEME_COLOR_FOOTER_DIM        0x6A7B92
+#define THEME_COLOR_HEADER_BG_TOP     0xFFFFFF
+#define THEME_COLOR_HEADER_BG_BOTTOM  0xEDF2F8
+#define THEME_COLOR_HEADER_TEXT       0x172033
+#define THEME_COLOR_HEADER_DIM        0x607086
+#define THEME_COLOR_SUBTITLE_BG       0xF7F9FC
+#define THEME_COLOR_SUBTITLE_TEXT     0x1B2430
+#define THEME_COLOR_FOOTER_BG         0xF7F9FC
+#define THEME_COLOR_FOOTER_TEXT       0x1B2430
+#define THEME_COLOR_FOOTER_DIM        0x718096
 #define THEME_COLOR_HIGHLIGHT_ROW     THEME_COLOR_ACCENT
 
 #define THEME_HEADER_HEIGHT       LvglThemePx(44)
@@ -159,7 +160,7 @@
 // Backdrop shown behind the centered content frame (the letterbox bars).
 // Only used when PcdLvglCenteredFrameEnabled is TRUE.
 //
-#define THEME_COLOR_BACKDROP         0x05080B
+#define THEME_COLOR_BACKDROP         0xEDF2F8
 
 //
 // Aptio-style chrome strings and layout overrides (platform DSC / PCD):
