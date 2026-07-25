@@ -57,7 +57,7 @@
   gEdkiiFormBrowserExProtocolGuid       ## CONSUMES
 
 [Depex]
-  gEfiHiiDatabaseProtocolGuid AND gEfiHiiConfigRoutingProtocolGuid AND gEfiGraphicsOutputProtocolGuid
+  gEfiHiiDatabaseProtocolGuid AND gEfiHiiConfigRoutingProtocolGuid AND gEfiGraphicsOutputProtocolGuid AND gEdkiiFormBrowserExProtocolGuid
 
 [Pcd]
   gLvglPkgTokenSpaceGuid.PcdLvglHelpPaneWidthPct

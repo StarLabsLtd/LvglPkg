@@ -2491,8 +2491,7 @@ BannerRefreshTimerCb (
       continue;
     }
 
-    if ((Utf8[0] != '\0') &&
-        (AsciiStrCmp (lv_label_get_text (mBannerRegistry[Idx].Label), Utf8) != 0))
+    if (AsciiStrCmp (lv_label_get_text (mBannerRegistry[Idx].Label), Utf8) != 0)
     {
       lv_label_set_text (mBannerRegistry[Idx].Label, Utf8);
     }
@@ -3463,10 +3462,10 @@ LvglRenderForm (
   gST->ConOut->EnableCursor (gST->ConOut, FALSE);
 
   //
-  // Tear down any chrome-owned timers from the previous form before we
-  // build a new one (LVGL timers are not children of the screen object).
+  // FormDisplay() can be called again before ExitDisplay(). Clean up the
+  // previous screen and group before replacing the session structure.
   //
-  AptioChromeTeardown ();
+  LvglRendererCleanup ();
 
   //
   // Set up session state.
