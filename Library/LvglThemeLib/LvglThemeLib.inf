@@ -25,5 +25,5 @@
   BaseLib
 
 [BuildOptions]
-  GCC:*_*_*_CC_FLAGS = -I$(WORKSPACE)/LvglPkg/Library/LvglLib
-  MSFT:*_*_*_CC_FLAGS = /I$(WORKSPACE)/LvglPkg/Library/LvglLib
+  GCC:*_*_*_CC_FLAGS = -I$(WORKSPACE)/3rdparty/LvglPkg/Library/LvglLib
+  MSFT:*_*_*_CC_FLAGS = /I$(WORKSPACE)/3rdparty/LvglPkg/Library/LvglLib
