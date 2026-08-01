@@ -17,22 +17,22 @@
 //
 // Background colors (24-bit RGB; passed to lv_color_hex())
 //
-// Star Labs light palette: clean white surfaces, cool separators, and a
-// single blue accent. Opacity on panels supplies the restrained glass effect.
+// Restrained light palette: soft system background, white surfaces, cool
+// separators, and one blue accent.
 //
-#define THEME_COLOR_BG_SCREEN     0xF5F7FA
+#define THEME_COLOR_BG_SCREEN     0xF5F5F7
 #define THEME_COLOR_BG_PANEL      0xFFFFFF
-#define THEME_COLOR_BG_PANEL_ELEV 0xEEF2F7
+#define THEME_COLOR_BG_PANEL_ELEV 0xF2F2F7
 #define THEME_COLOR_BG_DIALOG     0xFFFFFF
-#define THEME_COLOR_BG_SEPARATOR  0xD9E0EA
+#define THEME_COLOR_BG_SEPARATOR  0xD2D2D7
 
 //
 // Text colors
 //
-#define THEME_COLOR_TEXT_TITLE     0x172033
-#define THEME_COLOR_TEXT_PRIMARY   0x1B2430
-#define THEME_COLOR_TEXT_SECONDARY 0x5E6B7E
-#define THEME_COLOR_TEXT_DISABLED  0x9AA5B4
+#define THEME_COLOR_TEXT_TITLE     0x1D1D1F
+#define THEME_COLOR_TEXT_PRIMARY   0x1D1D1F
+#define THEME_COLOR_TEXT_SECONDARY 0x6E6E73
+#define THEME_COLOR_TEXT_DISABLED  0xA1A1A6
 #define THEME_COLOR_TEXT_LABEL     THEME_COLOR_TEXT_PRIMARY
 #define THEME_COLOR_TEXT_POPUP     THEME_COLOR_TEXT_PRIMARY
 
@@ -40,16 +40,16 @@
 // Row colors (default / hovered / focused).
 //
 #define THEME_COLOR_ROW_BG            THEME_COLOR_BG_PANEL
-#define THEME_COLOR_ROW_BG_HOVER      0xE8F1FF
+#define THEME_COLOR_ROW_BG_HOVER      0xEFF6FF
 #define THEME_COLOR_ROW_TEXT          THEME_COLOR_TEXT_PRIMARY
-#define THEME_COLOR_ROW_TEXT_FOCUSED  0x0B5FCC
+#define THEME_COLOR_ROW_TEXT_FOCUSED  0x0066CC
 #define THEME_COLOR_ROW_TEXT_DISABLED THEME_COLOR_TEXT_DISABLED
 
 //
 // Accent (focus ring + active selection).
 //
-#define THEME_COLOR_ACCENT        0x007AFF
-#define THEME_COLOR_ACCENT_HOVER  0x2F95FF
+#define THEME_COLOR_ACCENT        0x0071E3
+#define THEME_COLOR_ACCENT_HOVER  0x147CE5
 #define THEME_COLOR_SUCCESS       0x34C759
 #define THEME_COLOR_WARNING       0xFF9F0A
 #define THEME_COLOR_DANGER        0xFF3B30
@@ -90,14 +90,14 @@
 // Used by LvglDisplayEngineDxe/LvglAptioChrome.c.
 //
 #define THEME_COLOR_HEADER_BG_TOP     0xFFFFFF
-#define THEME_COLOR_HEADER_BG_BOTTOM  0xEDF2F8
-#define THEME_COLOR_HEADER_TEXT       0x172033
-#define THEME_COLOR_HEADER_DIM        0x607086
-#define THEME_COLOR_SUBTITLE_BG       0xF7F9FC
-#define THEME_COLOR_SUBTITLE_TEXT     0x1B2430
-#define THEME_COLOR_FOOTER_BG         0xF7F9FC
-#define THEME_COLOR_FOOTER_TEXT       0x1B2430
-#define THEME_COLOR_FOOTER_DIM        0x718096
+#define THEME_COLOR_HEADER_BG_BOTTOM  0xFFFFFF
+#define THEME_COLOR_HEADER_TEXT       THEME_COLOR_TEXT_TITLE
+#define THEME_COLOR_HEADER_DIM        THEME_COLOR_TEXT_SECONDARY
+#define THEME_COLOR_SUBTITLE_BG       0xF8F8FA
+#define THEME_COLOR_SUBTITLE_TEXT     THEME_COLOR_TEXT_PRIMARY
+#define THEME_COLOR_FOOTER_BG         0xF8F8FA
+#define THEME_COLOR_FOOTER_TEXT       THEME_COLOR_TEXT_PRIMARY
+#define THEME_COLOR_FOOTER_DIM        THEME_COLOR_TEXT_SECONDARY
 #define THEME_COLOR_HIGHLIGHT_ROW     THEME_COLOR_ACCENT
 
 #define THEME_HEADER_HEIGHT       LvglThemePx(44)
@@ -138,7 +138,7 @@
 #define THEME_RADIUS_ROW             LvglThemePx(4)
 #define THEME_PAD_ROW_X              LvglThemePx(16)
 #define THEME_PAD_ROW_Y              LvglThemePx(10)
-#define THEME_BORDER_FOCUS           LvglThemePx(3)
+#define THEME_BORDER_FOCUS           LvglThemePx(2)
 
 //
 // Generic 1 px separator/border thickness used between panes.
@@ -160,7 +160,7 @@
 // Backdrop shown behind the centered content frame (the letterbox bars).
 // Only used when PcdLvglCenteredFrameEnabled is TRUE.
 //
-#define THEME_COLOR_BACKDROP         0xEDF2F8
+#define THEME_COLOR_BACKDROP         0xECECF0
 
 //
 // Aptio-style chrome strings and layout overrides (platform DSC / PCD):

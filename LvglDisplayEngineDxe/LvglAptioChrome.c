@@ -482,11 +482,10 @@ AptioBuildChrome (
     }
 
     //
-    // Frame is a vertical flex column with an Aptio-style gradient background
-    // (dark navy top -> mid navy bottom). The compiled-in RGB565 wallpaper
-    // image is bypassed -- LVGL's decoder doesn't render it cleanly with
-    // LV_COLOR_DEPTH=32 and the asset is also smaller than a typical GOP
-    // framebuffer (800x600 vs 1280x800), so it wouldn't tile/scale correctly.
+    // Frame is a restrained light setup surface. The compiled-in RGB565
+    // wallpaper image is bypassed because LVGL's decoder doesn't render it
+    // cleanly with LV_COLOR_DEPTH=32 and the asset is smaller than a typical
+    // GOP framebuffer, so it would not scale cleanly.
     //
     Frame = lv_obj_create (Screen);
     lv_obj_remove_style_all (Frame);
@@ -506,12 +505,10 @@ AptioBuildChrome (
     ChromeRoot = Frame;
   } else {
     //
-    // Screen is a vertical flex column with an Aptio-style gradient
-    // background (dark navy top -> mid navy bottom). The compiled-in
-    // RGB565 wallpaper image is bypassed -- LVGL's decoder doesn't render
-    // it cleanly with LV_COLOR_DEPTH=32 and the asset is also smaller
-    // than a typical GOP framebuffer (800x600 vs 1280x800), so it
-    // wouldn't tile/scale correctly anyway.
+    // Screen is a restrained light setup surface. The compiled-in RGB565
+    // wallpaper image is bypassed because LVGL's decoder doesn't render it
+    // cleanly with LV_COLOR_DEPTH=32 and the asset is smaller than a typical
+    // GOP framebuffer, so it would not scale cleanly.
     //
     lv_obj_remove_style_all (Screen);
     lv_obj_set_style_bg_color (Screen, lv_color_hex (THEME_COLOR_BG_SCREEN), 0);
