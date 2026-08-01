@@ -11,13 +11,6 @@
 #include <Library/LvglThemeLib.h>
 #include <Guid/LvglUiConfig.h>
 
-extern const lv_font_t  lv_font_manrope_16;
-extern const lv_font_t  lv_font_manrope_20;
-extern const lv_font_t  lv_font_manrope_24;
-extern const lv_font_t  lv_font_manrope_30;
-extern const lv_font_t  lv_font_manrope_32;
-extern const lv_font_t  lv_font_manrope_40;
-
 STATIC UINT8  mScaleNum = 1;
 STATIC UINT8  mScaleDen = 1;
 
@@ -59,16 +52,20 @@ LvglThemeFontTitle (
   )
 {
   if ((mScaleNum == 2) && (mScaleDen == 1)) {
-#if LV_FONT_MANROPE_40
-    return &lv_font_manrope_40;
+#if LV_FONT_MONTSERRAT_40
+    return &lv_font_montserrat_40;
 #endif
   } else if ((mScaleNum == 3) && (mScaleDen == 2)) {
-#if LV_FONT_MANROPE_30
-    return &lv_font_manrope_30;
+#if LV_FONT_MONTSERRAT_30
+    return &lv_font_montserrat_30;
 #endif
   }
 
-  return &lv_font_manrope_20;
+#if LV_FONT_MONTSERRAT_20
+  return &lv_font_montserrat_20;
+#else
+  return LV_FONT_DEFAULT;
+#endif
 }
 
 const lv_font_t *
@@ -78,14 +75,20 @@ LvglThemeFontBody (
   )
 {
   if ((mScaleNum == 2) && (mScaleDen == 1)) {
-#if LV_FONT_MANROPE_32
-    return &lv_font_manrope_32;
+#if LV_FONT_MONTSERRAT_32
+    return &lv_font_montserrat_32;
 #endif
   } else if ((mScaleNum == 3) && (mScaleDen == 2)) {
-    return &lv_font_manrope_24;
+#if LV_FONT_MONTSERRAT_24
+    return &lv_font_montserrat_24;
+#endif
   }
 
-  return &lv_font_manrope_16;
+#if LV_FONT_MONTSERRAT_16
+  return &lv_font_montserrat_16;
+#else
+  return LV_FONT_DEFAULT;
+#endif
 }
 
 const lv_font_t *
@@ -104,6 +107,7 @@ LvglThemeApplyBodyFont (
   )
 {
   lv_obj_set_style_text_font (Obj, LvglThemeFontBody (), LV_PART_MAIN);
+  lv_obj_set_style_text_opa (Obj, LV_OPA_COVER, LV_PART_MAIN);
 }
 
 VOID
@@ -117,6 +121,7 @@ LvglThemeStyleCheckbox (
   LvglThemeApplyBodyFont (Cb);
   Box = (lv_coord_t)LvglThemePx (24);
   lv_obj_set_style_text_font (Cb, LvglThemeFontBody (), LV_PART_INDICATOR);
+  lv_obj_set_style_text_opa (Cb, LV_OPA_COVER, LV_PART_INDICATOR);
   lv_obj_set_style_pad_all (Cb, (lv_coord_t)LvglThemePx (2), LV_PART_INDICATOR);
   lv_obj_set_style_width (Cb, Box, LV_PART_INDICATOR);
   lv_obj_set_style_height (Cb, Box, LV_PART_INDICATOR);
@@ -130,11 +135,13 @@ LvglThemeStyleDropdown (
   )
 {
   lv_obj_set_style_text_font (Dd, LvglThemeFontBody (), LV_PART_MAIN);
+  lv_obj_set_style_text_opa (Dd, LV_OPA_COVER, LV_PART_MAIN);
   lv_obj_set_style_pad_left (Dd, (lv_coord_t)LvglThemePx (12), LV_PART_MAIN);
   lv_obj_set_style_pad_right (Dd, (lv_coord_t)LvglThemePx (12), LV_PART_MAIN);
   lv_obj_set_style_pad_top (Dd, (lv_coord_t)LvglThemePx (8), LV_PART_MAIN);
   lv_obj_set_style_pad_bottom (Dd, (lv_coord_t)LvglThemePx (8), LV_PART_MAIN);
   lv_obj_set_style_text_font (Dd, LvglThemeFontBody (), LV_PART_INDICATOR);
+  lv_obj_set_style_text_opa (Dd, LV_OPA_COVER, LV_PART_INDICATOR);
   lv_obj_set_style_pad_all (Dd, (lv_coord_t)LvglThemePx (4), LV_PART_INDICATOR);
 }
 
@@ -145,6 +152,7 @@ LvglThemeStyleDropdownList (
   )
 {
   lv_obj_set_style_text_font (List, LvglThemeFontBody (), LV_PART_MAIN);
+  lv_obj_set_style_text_opa (List, LV_OPA_COVER, LV_PART_MAIN);
   lv_obj_set_style_pad_row (List, (lv_coord_t)LvglThemePx (4), LV_PART_MAIN);
   lv_obj_set_style_pad_left (List, (lv_coord_t)LvglThemePx (12), LV_PART_MAIN);
   lv_obj_set_style_pad_right (List, (lv_coord_t)LvglThemePx (12), LV_PART_MAIN);
@@ -211,6 +219,7 @@ LvglThemeApplyPopupFont (
   )
 {
   lv_obj_set_style_text_font (Obj, LvglThemeFontPopup (), LV_PART_MAIN);
+  lv_obj_set_style_text_opa (Obj, LV_OPA_COVER, LV_PART_MAIN);
 }
 
 VOID
@@ -231,6 +240,7 @@ LvglThemeStyleKeyboard (
   )
 {
   lv_obj_set_style_text_font (Kb, LvglThemeFontBody (), LV_PART_ITEMS);
+  lv_obj_set_style_text_opa (Kb, LV_OPA_COVER, LV_PART_ITEMS);
   lv_obj_set_style_pad_all (Kb, (lv_coord_t)LvglThemePx (6), LV_PART_ITEMS);
   lv_obj_set_style_pad_row (Kb, (lv_coord_t)LvglThemePx (4), LV_PART_MAIN);
   lv_obj_set_style_pad_column (Kb, (lv_coord_t)LvglThemePx (4), LV_PART_MAIN);

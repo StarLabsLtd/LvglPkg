@@ -156,7 +156,7 @@ mouse_read (
   //
   // Lazy-acquire the protocol -- succeeds after USB/ConSplitter have bound.
   //
-  if (mAbsPointer == NULL) {
+  if ((mAbsPointer == NULL) && (gST != NULL) && (gST->ConsoleInHandle != NULL)) {
     gBS->HandleProtocol (
            gST->ConsoleInHandle,
            &gEfiAbsolutePointerProtocolGuid,
@@ -289,6 +289,11 @@ keypad_read (
 
   data->key = 0;
 
+  if ((gST == NULL) || (gST->ConsoleInHandle == NULL)) {
+    data->state = LV_INDEV_STATE_RELEASED;
+    return;
+  }
+
   Status = gBS->HandleProtocol (
                   gST->ConsoleInHandle,
                   &gEfiSimpleTextInputExProtocolGuid,
@@ -383,10 +388,12 @@ OnPointerProtocolInstalled (
   )
 {
   if (mAbsPointer == NULL) {
-    gBS->HandleProtocol (
-           gST->ConsoleInHandle,
-           &gEfiAbsolutePointerProtocolGuid,
-           (VOID **)&mAbsPointer);
+    if ((gST != NULL) && (gST->ConsoleInHandle != NULL)) {
+      gBS->HandleProtocol (
+             gST->ConsoleInHandle,
+             &gEfiAbsolutePointerProtocolGuid,
+             (VOID **)&mAbsPointer);
+    }
   }
 }
 
@@ -444,10 +451,12 @@ void lv_port_indev_init (lv_display_t *disp)
   //
   // Try to grab the AbsolutePointer protocol now; USB may already be bound.
   //
-  gBS->HandleProtocol (
-         gST->ConsoleInHandle,
-         &gEfiAbsolutePointerProtocolGuid,
-         (VOID **)&mAbsPointer);
+  if ((gST != NULL) && (gST->ConsoleInHandle != NULL)) {
+    gBS->HandleProtocol (
+           gST->ConsoleInHandle,
+           &gEfiAbsolutePointerProtocolGuid,
+           (VOID **)&mAbsPointer);
+  }
 
   //
   // Arm a protocol-install notification so OnPointerProtocolInstalled retries
@@ -480,6 +489,10 @@ void lv_uefi_keypad_drain (void)
   // Drain all pending keystrokes from the EFI console so none leak into the
   // next LVGL event loop iteration.
   //
+  if ((gST == NULL) || (gST->ConsoleInHandle == NULL)) {
+    return;
+  }
+
   Status = gBS->HandleProtocol (
                   gST->ConsoleInHandle,
                   &gEfiSimpleTextInputExProtocolGuid,

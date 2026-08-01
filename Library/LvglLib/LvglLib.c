@@ -114,10 +114,6 @@ UefiLvglDeinit (
 
   lv_port_indev_close();
 
-  gST->ConOut->ClearScreen (gST->ConOut);
-  gST->ConOut->SetCursorPosition (gST->ConOut, 0, 0);
-  gST->ConOut->EnableCursor (gST->ConOut, TRUE);
-
   mUefiLvglInitDone = FALSE;
 
   return EFI_SUCCESS;
@@ -136,9 +132,6 @@ UefiLvglAppRegister (
   }
 
   if (AppRegister != NULL) {
-    gST->ConOut->ClearScreen (gST->ConOut);
-    gST->ConOut->EnableCursor (gST->ConOut, FALSE);
-
     // call user GUI APP
     AppRegister();
 
